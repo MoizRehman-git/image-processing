@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <title>Image Processor</title>
+  <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+  <div class='container'>
+    <h1>Image Processor</h1>
+    <p class='sub'>Upload a photo and apply a filter using AWS Lambda</p>
+
+    <div class='upload-zone' id='dropzone'>
+      <input type='file' id='fileInput' accept='image/*' hidden>
+      <p>Click to upload or drag & drop an image</p>
+      <img id='preview' hidden>
+    </div>
+
+    <div class='filters'>
+      <button class='filter active' data-filter='grayscale'>Grayscale</button>
+      <button class='filter' data-filter='blur'>Blur</button>
+      <button class='filter' data-filter='sepia'>Sepia</button>
+    </div>
+
+    <button id='processBtn' disabled>Process Image</button>
+
+    <div id='status' hidden>
+      <p id='statusText'>Queued...</p>
+      <div class='progress'><div id='bar'></div></div>
+    </div>
+
+    <div id='result' hidden>
+      <h2>Result</h2>
+      <div class='result-grid'>
+        <div><img id='originalOut'><p>Original</p></div>
+        <div><img id='processedOut'><p id='filterLabel'>Processed</p></div>
+      </div>
+      <a id='downloadLink' download='processed.jpg'>Download</a>
+    </div>
+  </div>
+  <script src='app.js'></script>
+</body>
+</html>
